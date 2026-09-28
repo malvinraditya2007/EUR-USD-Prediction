@@ -1,3 +1,12 @@
+import os
+
+# Buat folder dan file config.toml otomatis jika belum ada
+os.makedirs(".streamlit", exist_ok=True)
+config_path = os.path.join(".streamlit", "config.toml")
+if not os.path.exists(config_path):
+    with open(config_path, "w") as f:
+        f.write('[theme]\nbase="light"\n')
+
 import streamlit as st
 import numpy as np
 import pickle
